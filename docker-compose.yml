@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-itemuser}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-itempass}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_HOST_PORT:-5433}:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -24,6 +24,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-itemdb}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-itemuser}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-itempass}
+      APP_ADMIN_API_KEY: ${APP_ADMIN_API_KEY:-changeme}
     depends_on:
       db:
         condition: service_healthy

@@ -1,5 +1,6 @@
 package co.com.paycash.itemservice.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -27,4 +28,7 @@ public class User {
     private String name;
 
     private String email;
+
+    @Column(name = "external_id", unique = true)
+    private String externalId;
 }

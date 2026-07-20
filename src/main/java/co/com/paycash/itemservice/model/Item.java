@@ -3,6 +3,8 @@ package co.com.paycash.itemservice.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -32,6 +34,7 @@ public class Item {
 
     private String description;
 
+    @JsonIgnore
     @Builder.Default
     @OneToMany(mappedBy = "item")
     private List<Review> reviews = new ArrayList<>();
