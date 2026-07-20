@@ -13,7 +13,7 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     @Query("""
             SELECT i FROM Item i
-            WHERE COALESCE((SELECT AVG(r.rating) FROM Review r WHERE r.item = i), 0) < :rating
+            WHERE COALESCE((SELECT AVG(r.rating) FROM Review r WHERE r.item = i), 0) <= :rating
             """)
     Page<Item> findItemsWithAverageRatingLowerThan(@Param("rating") Double rating, Pageable pageable);
 

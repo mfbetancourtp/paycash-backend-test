@@ -18,6 +18,9 @@ public class AdminAuthInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) {
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            return true;
+        }
         String providedKey = request.getHeader(ADMIN_KEY_HEADER);
         if (adminApiKey == null || adminApiKey.isBlank() || !adminApiKey.equals(providedKey)) {
             throw new UnauthorizedException("Header '%s' inválido o ausente".formatted(ADMIN_KEY_HEADER));
