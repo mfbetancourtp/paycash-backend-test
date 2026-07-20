@@ -1,7 +1,8 @@
 package co.com.paycash.itemservice.controller;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,8 +24,10 @@ public class ItemController {
     private final ItemService itemService;
 
     @GetMapping
-    @Operation(summary = "Obtiene los títulos de items cuyo rating promedio es menor al indicado")
-    public List<String> getTitles(@Parameter(description = "Rating umbral", required = true) @RequestParam Double rating) {
-        return itemService.getTitles(rating);
+    @Operation(summary = "Obtiene los títulos de items cuyo rating promedio es menor al indicado, paginados")
+    public Page<String> getTitles(
+            @Parameter(description = "Rating umbral", required = true) @RequestParam Double rating,
+            @PageableDefault(size = 20) Pageable pageable) {
+        return itemService.getTitles(rating, pageable);
     }
 }

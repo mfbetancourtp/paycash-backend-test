@@ -1,8 +1,9 @@
 package co.com.paycash.itemservice.service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface ItemService {
 
-    List<String> getTitles(Double rating);
+    Page<String> getTitles(Double rating, Pageable pageable);
 }

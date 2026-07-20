@@ -1,5 +1,7 @@
 package co.com.paycash.itemservice.controller;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -11,6 +13,10 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -29,13 +35,17 @@ class ItemControllerTest {
 
     @Test
     void returnsTitlesAsUtf8Json() throws Exception {
-        when(itemService.getTitles(3.5)).thenReturn(List.of("Auriculares Bluetooth", "Silla Ergonómica"));
+        Page<String> page = new PageImpl<>(
+                List.of("Auriculares Bluetooth", "Silla Ergonómica"),
+                PageRequest.of(0, 20),
+                2);
+        when(itemService.getTitles(eq(3.5), any(Pageable.class))).thenReturn(page);
 
         mockMvc.perform(get("/titles").param("rating", "3.5"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("application/json"))
-                .andExpect(jsonPath("$[0]").value("Auriculares Bluetooth"))
-                .andExpect(jsonPath("$[1]").value("Silla Ergonómica"));
+                .andExpect(jsonPath("$.content[0]").value("Auriculares Bluetooth"))
+                .andExpect(jsonPath("$.content[1]").value("Silla Ergonómica"));
     }
 
     @Test

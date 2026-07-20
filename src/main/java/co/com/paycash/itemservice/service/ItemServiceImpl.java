@@ -1,7 +1,7 @@
 package co.com.paycash.itemservice.service;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import co.com.paycash.itemservice.dao.ItemRepository;
@@ -15,10 +15,8 @@ public class ItemServiceImpl implements ItemService {
     private final ItemRepository itemRepository;
 
     @Override
-    public List<String> getTitles(Double rating) {
-        return itemRepository.findItemsWithAverageRatingLowerThan(rating)
-                .stream()
-                .map(Item::getTitle)
-                .toList();
+    public Page<String> getTitles(Double rating, Pageable pageable) {
+        return itemRepository.findItemsWithAverageRatingLowerThan(rating, pageable)
+                .map(Item::getTitle);
     }
 }
