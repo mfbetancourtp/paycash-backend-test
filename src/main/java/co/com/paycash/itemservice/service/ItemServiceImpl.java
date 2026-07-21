@@ -20,6 +20,8 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public Page<String> getTitles(Double rating, Pageable pageable) {
+        // El cálculo del rating promedio (incluyendo el caso sin reviews = 0) ya
+        // ocurre en la consulta del repositorio; aquí solo se proyectan los títulos.
         return itemRepository.findItemsWithAverageRatingLowerThan(rating, pageable)
                 .map(Item::getTitle);
     }
@@ -46,6 +48,8 @@ public class ItemServiceImpl implements ItemService {
     @Override
     @Transactional
     public Item updateItem(Long id, ItemRequest request) {
+        // No se llama a save(): la entidad queda administrada dentro de la transacción,
+        // así que JPA persiste los cambios por dirty checking al hacer commit.
         Item item = itemRepository.findById(id)
                 .orElseThrow(() -> new ItemNotFoundException(id));
         item.setTitle(request.title());

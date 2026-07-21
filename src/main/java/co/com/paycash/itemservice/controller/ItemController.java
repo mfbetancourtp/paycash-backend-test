@@ -17,7 +17,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8")
+@RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8") // charset explícito: JSON UTF-8 por requerimiento de la prueba
 @RequiredArgsConstructor
 @Tag(name = "Items", description = "Operaciones sobre items")
 public class ItemController {

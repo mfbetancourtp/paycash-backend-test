@@ -11,12 +11,17 @@ import co.com.paycash.itemservice.model.Item;
 
 public interface ItemRepository extends JpaRepository<Item, Long> {
 
+    // Subconsulta correlacionada en una sola query (un solo viaje a la BD).
+    // COALESCE(..., 0) hace que los items sin reviews cuenten con rating 0,
+    // en vez de quedar excluidos por el AVG (que devolvería NULL).
     @Query("""
             SELECT i FROM Item i
             WHERE COALESCE((SELECT AVG(r.rating) FROM Review r WHERE r.item = i), 0) <= :rating
             """)
     Page<Item> findItemsWithAverageRatingLowerThan(@Param("rating") Double rating, Pageable pageable);
 
+    // LEFT JOIN + GROUP BY para traer el promedio de reviews de cada item en una
+    // sola query, en lugar de N+1 consultas por item (COALESCE cubre el caso sin reviews).
     @Query("""
             SELECT new co.com.paycash.itemservice.dto.ItemSummary(
                 i.id, i.title, i.description, COALESCE(AVG(r.rating), 0))
@@ -25,6 +30,9 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
             """)
     Page<ItemSummary> findAllItemSummaries(Pageable pageable);
 
+    // countQuery separado porque Spring Data no puede derivar el conteo de paginación
+    // a partir de una proyección con GROUP BY + HAVING; se usa la subconsulta
+    // correlacionada equivalente para que el total de páginas sea correcto.
     @Query(value = """
             SELECT new co.com.paycash.itemservice.dto.ItemSummary(
                 i.id, i.title, i.description, COALESCE(AVG(r.rating), 0))
