@@ -10,6 +10,9 @@ import co.com.paycash.itemservice.model.Item;
 
 public interface ItemRepository extends JpaRepository<Item, Long> {
 
+    // Subconsulta correlacionada en una sola query (un solo viaje a la BD).
+    // COALESCE(..., 0) hace que los items sin reviews cuenten con rating 0,
+    // en vez de quedar excluidos por el AVG (que devolvería NULL).
     @Query("""
             SELECT i FROM Item i
             WHERE COALESCE((SELECT AVG(r.rating) FROM Review r WHERE r.item = i), 0) < :rating

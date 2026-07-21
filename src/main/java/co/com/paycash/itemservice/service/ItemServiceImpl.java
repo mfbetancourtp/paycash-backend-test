@@ -16,6 +16,8 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     public List<String> getTitles(Double rating) {
+        // El cálculo del rating promedio (incluyendo el caso sin reviews = 0) ya
+        // ocurre en la consulta del repositorio; aquí solo se proyectan los títulos.
         return itemRepository.findItemsWithAverageRatingLowerThan(rating)
                 .stream()
                 .map(Item::getTitle)
